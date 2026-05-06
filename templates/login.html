@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - ATS AI System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="top-header">
+            <h2>👋 Welcome Back</h2>
+            <p>Login to continue to <b>ATS AI Resume Analyzer</b>.</p>
+        </div>
+
+        <form method="POST">
+            <div class="input-box">
+                <span class="icon">👤</span>
+                <input name="username" type="text" placeholder="Enter Username" required>
+            </div>
+
+            <div class="input-box">
+                <span class="icon">🔒</span>
+                <input name="password" type="password" placeholder="Enter Password" required>
+            </div>
+
+            <button type="submit">Login 🚀</button>
+
+            {% if error %}
+                <p class="error-msg">{{ error }}</p>
+            {% endif %}
+
+            <p class="bottom-text">
+                Don’t have an account? <a href="/register">Create one</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

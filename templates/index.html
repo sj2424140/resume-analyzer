@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATS Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">🚀 ATS AI</div>
+        <nav class="nav-center">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/dashboard">Analyze</a>
+        </nav>
+        <div class="nav-right">
+            <span class="user">👤 {{ session['user'] }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+</header>
+
+<main class="page-content">
+    <section class="hero-banner container">
+        <div>
+            <p class="eyebrow">Resume Intelligence Platform</p>
+            <h1>Get the ATS score recruiters trust</h1>
+            <p class="hero-copy">Upload your resume and paste the job description to receive instant feedback, skill matching, and actionable improvements for maximum ATS compatibility.</p>
+        </div>
+        <div class="hero-card">
+            <div class="hero-image"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="hero-icon"><rect x="20" y="30" width="160" height="140" rx="8" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/><line x1="40" y1="60" x2="160" y2="60" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><line x1="40" y1="80" x2="160" y2="80" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><line x1="40" y1="100" x2="160" y2="100" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><line x1="40" y1="120" x2="160" y2="120" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><circle cx="180" cy="170" r="30" fill="rgba(76, 198, 255, 0.2)" stroke="rgba(76, 198, 255, 0.4)" stroke-width="2"/><text x="100" y="175" font-size="24" text-anchor="middle" fill="rgba(255,255,255,0.6)">98%</text></svg></div>
+            <h2>How it works</h2>
+            <ul>
+                <li>Upload your resume (PDF or TXT)</li>
+                <li>Paste the job description</li>
+                <li>Get instant ATS score and feedback</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="container dashboard-grid">
+        <div class="card card-panel">
+            <h2>Upload & Analyze</h2>
+            <p class="card-subtitle">Get real-time ATS compatibility insights for maximum job matching.</p>
+            <form action="/analyze" method="post" enctype="multipart/form-data">
+                <input type="file" name="resume_file" required>
+                <textarea name="job_desc" placeholder="Paste Job Description..." required></textarea>
+                <button type="submit">Analyze Resume</button>
+            </form>
+        </div>
+
+        <div class="card card-panel">
+            <h2>Recent Reports</h2>
+            <p class="card-subtitle">Your latest ATS outcomes are saved here for quick review.</p>
+            {% if history %}
+                <div class="history-list">
+                    {% for h in history %}
+                        <div class="history-item">
+                            <div>
+                                <strong>{{ h.score }}%</strong>
+                                <small>{{ h.date }}</small>
+                            </div>
+                            <div class="history-actions">
+                                <span class="history-pill">Completed</span>
+                                <form action="/history/delete/{{ h.id }}" method="post" class="delete-form">
+                                    <button type="submit" class="history-delete">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-state">No history available yet. Start by analyzing your resume.</p>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 ATS AI | Smart Resume Analyzer</p>
+        <p>Built for modern hiring and career growth.</p>
+    </div>
+</footer>
+
+</body>
+</html>
