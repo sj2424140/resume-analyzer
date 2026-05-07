@@ -10,13 +10,13 @@
 
 <header class="header result-header">
     <div class="container header-inner">
-        <div class="logo">🚀 ATS AI</div>
+        <div class="logo"> ATS AI</div>
         <nav class="nav-center">
             <a href="/dashboard">Dashboard</a>
             <a href="/dashboard">Analyze</a>
         </nav>
         <div class="nav-right">
-            <span class="user">👤 {{ session['user'] }}</span>
+            <span class="user"> {{ session['user'] }}</span>
             <a href="/logout" class="logout-btn">Logout</a>
         </div>
     </div>
@@ -42,11 +42,11 @@
                 </div>
                 <div class="score-caption">
                     {% if result.score < 40 %}
-                        <span class="status-low">❗ Low match - improve your resume</span>
+                        <span class="status-low"> Low match - improve your resume</span>
                     {% elif result.score < 70 %}
-                        <span class="status-warning">⚠️ Moderate match - good, but can improve</span>
+                        <span class="status-warning"> Moderate match - good, but can improve</span>
                     {% else %}
-                        <span class="status-good">✅ Strong match - well aligned</span>
+                        <span class="status-good">Strong match - well aligned</span>
                     {% endif %}
                 </div>
             </div>
@@ -54,46 +54,46 @@
             <div class="decision-box">
                 <h2>Final Recommendation</h2>
                 {% if "Selected" in decision %}
-                    <p class=\"selected\">🎉 {{ decision }}</p>
+                    <p class=\"selected\"> {{ decision }}</p>
                     <p>Your resume has strong alignment with the job requirements.</p>
                 {% else %}
-                    <p class=\"rejected\">🚨 {{ decision }}</p>
+                    <p class=\"rejected\"> {{ decision }}</p>
                     <p>Focus on the missing keywords and relevant skills below.</p>
                 {% endif %}
             </div>
 
             <div class="skills-container">
-                <div class="skill-box">                    <div class=\"skill-icon\">📋</div>                    <h3>Detected Skills</h3>
+                <div class="skill-box">                    <div class=\"skill-icon\"> </div>                    <h3>Detected Skills</h3>
                     {% if result.present_skills %}
                         <ul>
                             {% for s in result.present_skills %}
-                                <li>✔ {{ s }}</li>
+                                <li> {{ s }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
                         <p>No skills detected in resume.</p>
                     {% endif %}
                 </div>
-                <div class="skill-box">                    <div class=\"skill-icon\">✅</div>                    <h3>Matched Skills</h3>
+                <div class="skill-box">                    <div class=\"skill-icon\"> </div>                    <h3>Matched Skills</h3>
                     {% if result.matched_skills %}
                         <ul>
                             {% for s in result.matched_skills %}
-                                <li>✔ {{ s }}</li>
+                                <li> {{ s }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
                         <p>No matched skills found.</p>
                     {% endif %}
                 </div>
-                <div class="skill-box">                    <div class=\"skill-icon\">❌</div>                    <h3>Missing Skills</h3>
+                <div class="skill-box">                    <div class=\"skill-icon\"> </div>                    <h3>Missing Skills</h3>
                     {% if result.missing_skills %}
                         <ul>
                             {% for s in result.missing_skills %}
-                                <li>❗ {{ s }}</li>
+                                <li> {{ s }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
-                        <p>✅ No missing skills detected.</p>
+                        <p>  No missing skills detected.</p>
                     {% endif %}
                 </div>
             </div>

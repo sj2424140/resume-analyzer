@@ -143,17 +143,17 @@ def analyze():
             "present_skills": [],
             "matched_skills": [],
             "missing_skills": [],
-            "suggestions": ["⚠️ Could not extract text from resume. Try another file."]
-        }, decision="❌ Rejected")
+            "suggestions": ["Could not extract text from resume. Try another file."]
+        }, decision="Rejected")
 
     # -------- ATS ANALYSIS --------
     result = analyze_resume(text, job_desc)
 
     # -------- DECISION BASED ON SCORE --------
     if result['score'] < 40:
-        decision = "❌ Rejected"
+        decision = " Rejected"
     else:
-        decision = "✅ Selected"
+        decision = " Selected"
 
     # -------- SAVE HISTORY --------
     record = History(

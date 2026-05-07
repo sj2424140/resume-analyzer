@@ -1,1 +1,1 @@
-console.log("AI Resume Analyzer Loaded 🚀");
+console.log("AI Resume Analyzer Loaded ");
