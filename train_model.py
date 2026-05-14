@@ -47,4 +47,4 @@ model.fit(X, y)
 pickle.dump(model, open("model.pkl", "wb"))
 pickle.dump(vectorizer, open("vectorizer.pkl", "wb"))
 
-print("✅ Model trained and saved successfully!")
+print(" Model trained and saved successfully!")
